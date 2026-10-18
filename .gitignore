@@ -6,6 +6,8 @@ node_modules/
 .env
 .env.local
 .env.production
+.envrc
+.dev.vars
 
 # Build outputs
 dist/
@@ -39,6 +41,8 @@ venv/
 *.key
 *.pem
 secrets/
+# Secret-adjacent audit reports — must never be tracked (repo is public)
+SECURITY_FINDINGS_FRONTEND_SECRETS.md
 secret_alerts.json
 secret_summary.tsv
 code_alerts.json
