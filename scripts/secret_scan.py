@@ -8,8 +8,9 @@ Modes:
   --history   Scan all reachable git history blobs (slow; reports, does not block).
 
 Exit codes:
-  0  no secrets found (or --history report mode)
+  0  no secrets found (or --history completed and found nothing)
   1  secrets found in --staged / --all mode (hook should block)
+  2  --history scan INCOMPLETE (timed out) — result is UNKNOWN, never treat as clean
 
 Design:
   - Pattern-based (high-signal token prefixes). Avoids scanning vendored deps,
@@ -32,7 +33,7 @@ IGNORE_DIRS = [
     "node_modules", "fresh_venv", ".venv", "venv", "_crawl4ai_venv", ".git", "dist", "build",
     ".astro", ".claude", "supabase/.temp", "_ARCHIVE",
 ]
-IGNORE_FILE_GLOB = [".env", ".env.example", "package-lock.json", "pnpm-lock.yaml",
+IGNORE_FILE_GLOB = [".env", ".env.example", ".envrc", ".dev.vars", "package-lock.json", "pnpm-lock.yaml",
                     "yarn.lock", "*.min.js", "*.map", "frolic-session.json",
                     "frolic-backup-*.json"]
 
@@ -57,6 +58,12 @@ PATTERNS = [
 ]
 
 REDACTED_MARK = "[REDACTED"
+
+# History-scan limits. A timeout is reported as INCOMPLETE (exit 2), never as clean:
+# an unscanned history and a clean history must not look the same to a caller.
+HISTORY_TIMEOUT = 150   # seconds allowed for one full-history git grep pass
+BOUNDED_REVS = 500      # most-recent commits to retry on when the full pass times out
+INCOMPLETE_MARK = "SCAN_INCOMPLETE"
 
 
 def is_ignored(path: str) -> bool:
@@ -140,15 +147,29 @@ def history_scan():
     prefixes = ["sb_secret_", "sbp_", "AIzaSy", "re_", "WPL_AP1\\.", "AQ\\.",
                 "ghp_", "sk-or-", "sk_live_", "glpat-", "EA[0-9A-Z]{8,}", "EB[0-9A-Z]{8,}"]
     pattern = "|".join(prefixes)
+    incomplete = False
     try:
         proc = subprocess.run(
             ["git", "-C", ROOT, "grep", "-I", "-E", "-n", "-e", pattern] + revs,
-            capture_output=True, text=True, check=False, timeout=150,
+            capture_output=True, text=True, check=False, timeout=HISTORY_TIMEOUT,
         )
     except subprocess.TimeoutExpired:
-        print("  History scan timed out (>150s). Run on a shallow/limited range, e.g.:")
-        print("    git grep -E -n -e '<pattern>' HEAD~50..HEAD")
-        return 0
+        # A timeout is NOT a clean result. Retry on a bounded range so the report
+        # still carries signal, and mark the run incomplete (exit 2) either way.
+        incomplete = True
+        print(f"  {INCOMPLETE_MARK}: full history scan exceeded {HISTORY_TIMEOUT}s — "
+              f"result is UNKNOWN, not clean.")
+        bounded = revs[:BOUNDED_REVS]
+        print(f"  Retrying on the {len(bounded)} most-recent commit(s) (PARTIAL coverage).")
+        try:
+            proc = subprocess.run(
+                ["git", "-C", ROOT, "grep", "-I", "-E", "-n", "-e", pattern] + bounded,
+                capture_output=True, text=True, check=False, timeout=HISTORY_TIMEOUT,
+            )
+        except subprocess.TimeoutExpired:
+            print("  Bounded retry also timed out. NO history coverage this run.")
+            print("  RESULT: UNKNOWN (unscanned) — do NOT report as clean.")
+            return 2
     seen = {}
     for line in proc.stdout.splitlines():
         if not line.strip():
@@ -165,6 +186,10 @@ def history_scan():
         print("  ACTION: rotate these credentials; git history cannot be cleaned without a")
         print("           force-push/rewrite (coordinate with the repo owner). Redaction of the")
         print("           working tree does NOT remove them from history.")
+    if incomplete:
+        print(f"  {INCOMPLETE_MARK}: older history was NOT scanned — "
+              f"treat as UNKNOWN, not clean.")
+        return 2
     return 0
 
 
