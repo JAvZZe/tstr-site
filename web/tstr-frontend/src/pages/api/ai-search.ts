@@ -7,7 +7,8 @@ const GEMINI_API_KEY = import.meta.env.GEMINI_API_KEY;
 const SUPABASE_URL = (import.meta.env.SUPABASE_URL ||
   import.meta.env.PUBLIC_SUPABASE_URL ||
   'https://haimjeaetrsaauitrhfy.supabase.co') as string;
-const SUPABASE_SERVICE_ROLE_KEY = import.meta.env.SUPABASE_SERVICE_ROLE_KEY as string;
+const SUPABASE_ANON_KEY = (import.meta.env.PUBLIC_SUPABASE_ANON_KEY ||
+  import.meta.env.SUPABASE_KEY) as string;
 
 // Real category slugs from the DB — keep in sync with categories table
 const CATEGORY_CONTEXT = [
@@ -124,7 +125,7 @@ export const POST: APIRoute = async ({ request }) => {
     );
   }
 
-  const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
   // --- AI Intent Extraction (Gemini Flash) ---
   let intent: {
