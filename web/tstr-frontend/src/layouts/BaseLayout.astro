@@ -2,6 +2,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CookieConsent from '../components/CookieConsent.astro';
+import PostHog from '../components/PostHog.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -74,6 +75,9 @@ const adsenseId = import.meta.env.PUBLIC_ADSENSE_ID || 'ca-pub-7003918988204966'
 
     <!-- Consent banner (GDPR): gates all third-party tracking below -->
     <CookieConsent />
+
+    <!-- PostHog Analytics & Session Replay (consent-gated) -->
+    <PostHog />
 
     <!-- Floating Search Button (Global) -->
     <div
