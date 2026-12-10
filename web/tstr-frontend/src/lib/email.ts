@@ -1,16 +1,44 @@
-import { Resend } from 'resend';
+// src/lib/email.ts
+// Lightweight Resend API client using fetch (avoids 321 KB Resend SDK bundle)
+// Resend API: https://resend.com/docs/api-reference/emails/send-email
 
-let resend: Resend | null = null;
+interface ResendResponse {
+  id?: string;
+  error?: { message: string };
+}
 
-function getResendClient(): Resend {
-  if (!resend) {
-    const apiKey = import.meta.env.RESEND_API_KEY || import.meta.env.PUBLIC_RESEND_API_KEY;
-    if (!apiKey) {
-      throw new Error('RESEND_API_KEY environment variable is not set');
-    }
-    resend = new Resend(apiKey);
+async function sendViaResend(
+  apiKey: string,
+  from: string,
+  to: string[],
+  subject: string,
+  html: string,
+  text?: string
+): Promise<{ success: boolean; error?: string }> {
+  const response = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      from,
+      to,
+      subject,
+      html,
+      text,
+    }),
+  });
+
+  const data: ResendResponse = await response.json();
+
+  if (!response.ok || data.error) {
+    const errorMsg = data.error?.message || `HTTP ${response.status}`;
+    console.error('Email send error:', errorMsg);
+    return { success: false, error: errorMsg };
   }
-  return resend;
+
+  return { success: true };
 }
 
 export interface EmailTemplate {
@@ -24,22 +52,13 @@ export const sendEmail = async (
   template: EmailTemplate
 ): Promise<{ success: boolean; error?: string }> => {
   try {
-    const resendClient = getResendClient();
-    const fromEmail = import.meta.env.RESEND_FROM_EMAIL || 'noreply@tstr.directory';
-    const { error } = await resendClient.emails.send({
-      from: fromEmail,
-      to: [to],
-      subject: template.subject,
-      html: template.html,
-      text: template.text,
-    });
-
-    if (error) {
-      console.error('Email send error:', error);
-      return { success: false, error: error.message };
+    const apiKey = import.meta.env.RESEND_API_KEY || import.meta.env.PUBLIC_RESEND_API_KEY;
+    if (!apiKey) {
+      throw new Error('RESEND_API_KEY environment variable is not set');
     }
+    const fromEmail = import.meta.env.RESEND_FROM_EMAIL || 'noreply@tstr.directory';
 
-    return { success: true };
+    return await sendViaResend(apiKey, fromEmail, [to], template.subject, template.html, template.text);
   } catch (err: unknown) {
     const errorMsg = err instanceof Error ? err.message : String(err);
     console.error('Email service error:', err);
