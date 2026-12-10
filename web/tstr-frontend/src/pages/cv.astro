@@ -9,7 +9,8 @@ import '../styles/global.css';
 // Minimal meta, no ambient glows, no floating search button
 
 const pageTitle = 'Alber van Zyl — Commodity Broker, TSTR Hub Founder, Deal Architect';
-const pageDescription = 'Commodity broker (Crescent Meridian), SA fuels/lubricants distribution, coal/gold/sulphur/lithium markets. Founder of TSTR.directory. Open to consulting, advisory, and brokerage roles.';
+const pageDescription =
+  'Commodity broker (Crescent Meridian), SA fuels/lubricants distribution, coal/gold/sulphur/lithium markets. Founder of TSTR.directory. Open to consulting, advisory, and brokerage roles.';
 
 // JSON-LD Person schema
 const personSchema = {
@@ -20,19 +21,27 @@ const personSchema = {
   sameAs: [
     'https://www.linkedin.com/in/albervanzyl',
     'https://tstr.directory',
-    'https://crescentmeridian.com'
+    'https://crescentmeridian.com',
   ],
   jobTitle: 'Commodity Broker & Founder',
   worksFor: [
     { '@type': 'Organization', name: 'Crescent Meridian' },
-    { '@type': 'Organization', name: 'TSTR.directory' }
+    { '@type': 'Organization', name: 'TSTR.directory' },
   ],
   knowsAbout: [
-    'Commodity Trading', 'Deal Structuring', 'Partner Due Diligence',
-    'Market Intelligence', 'Network Building', 'Commodity Verification',
-    'Coal', 'Gold', 'Sulphur', 'Lithium', 'Fuels Distribution'
+    'Commodity Trading',
+    'Deal Structuring',
+    'Partner Due Diligence',
+    'Market Intelligence',
+    'Network Building',
+    'Commodity Verification',
+    'Coal',
+    'Gold',
+    'Sulphur',
+    'Lithium',
+    'Fuels Distribution',
   ],
-  description: pageDescription
+  description: pageDescription,
 };
 ---
 
@@ -62,7 +71,7 @@ const personSchema = {
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
-    
+
     <style>
       /* Editorial/Technical Docs Aesthetic */
       :root {
@@ -90,8 +99,14 @@ const personSchema = {
         }
       }
 
-      * { box-sizing: border-box; margin: 0; padding: 0; }
-      html { scroll-behavior: smooth; }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
       body {
         font-family: var(--font-sans);
         background: var(--color-bg);
@@ -102,52 +117,146 @@ const personSchema = {
       }
 
       /* Layout */
-      .page { max-width: var(--max-width); margin: 0 auto; padding: 0 1.5rem; }
-      @media (min-width: 768px) { .page { padding: 0 3rem; } }
+      .page {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+      @media (min-width: 768px) {
+        .page {
+          padding: 0 3rem;
+        }
+      }
 
       /* Typography */
-      h1, h2, h3 { font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
-      h1 { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 0.5rem; }
-      h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 4rem 0 1.5rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--color-accent); display: inline-block; }
-      h3 { font-size: 1.125rem; margin-bottom: 0.25rem; color: var(--color-text); }
-      h4 { font-size: 0.875rem; font-weight: 500; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
-      p { margin-bottom: 1rem; color: var(--color-text); }
-      .lead { font-size: 1.25rem; font-weight: 400; color: var(--color-text-muted); margin-bottom: 2rem; }
-      .muted { color: var(--color-text-muted); }
-      .small { font-size: 0.875rem; }
-      .mono { font-family: var(--font-mono); font-size: 0.875rem; }
+      h1,
+      h2,
+      h3 {
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+      }
+      h1 {
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        margin-bottom: 0.5rem;
+      }
+      h2 {
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        margin: 4rem 0 1.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid var(--color-accent);
+        display: inline-block;
+      }
+      h3 {
+        font-size: 1.125rem;
+        margin-bottom: 0.25rem;
+        color: var(--color-text);
+      }
+      h4 {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--color-text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 0.25rem;
+      }
+      p {
+        margin-bottom: 1rem;
+        color: var(--color-text);
+      }
+      .lead {
+        font-size: 1.25rem;
+        font-weight: 400;
+        color: var(--color-text-muted);
+        margin-bottom: 2rem;
+      }
+      .muted {
+        color: var(--color-text-muted);
+      }
+      .small {
+        font-size: 0.875rem;
+      }
+      .mono {
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+      }
 
       /* Links */
-      a { color: var(--color-accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.2s, color 0.2s; }
-      a:hover { color: var(--color-accent-hover); border-bottom-color: var(--color-accent-hover); }
+      a {
+        color: var(--color-accent);
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        transition:
+          border-color 0.2s,
+          color 0.2s;
+      }
+      a:hover {
+        color: var(--color-accent-hover);
+        border-bottom-color: var(--color-accent-hover);
+      }
 
       /* Header */
-      header { padding: 4rem 0 3rem; border-bottom: 1px solid var(--color-border); }
-      .header-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 2rem; }
-      .title-block { flex: 1; min-width: 0; }
-      .contact-links { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.875rem; }
+      header {
+        padding: 4rem 0 3rem;
+        border-bottom: 1px solid var(--color-border);
+      }
+      .header-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+      .title-block {
+        flex: 1;
+        min-width: 0;
+      }
+      .contact-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 0.875rem;
+      }
 
       /* Sections */
-      section { padding: 2.5rem 0; border-bottom: 1px solid var(--color-border); }
-      section:last-of-type { border-bottom: none; }
+      section {
+        padding: 2.5rem 0;
+        border-bottom: 1px solid var(--color-border);
+      }
+      section:last-of-type {
+        border-bottom: none;
+      }
 
       /* Experience Cards */
-      .experience-grid { display: grid; gap: 1.5rem; }
-      @media (min-width: 768px) { .experience-grid { grid-template-columns: repeat(2, 1fr); } }
+      .experience-grid {
+        display: grid;
+        gap: 1.5rem;
+      }
+      @media (min-width: 768px) {
+        .experience-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
 
       .exp-card {
         background: var(--color-code-bg);
         border: 1px solid var(--color-border);
         border-radius: 8px;
         padding: 1.5rem;
-        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          border-color 0.2s ease;
         position: relative;
         overflow: hidden;
       }
       .exp-card::before {
         content: '';
         position: absolute;
-        top: 0; left: 0; right: 0;
+        top: 0;
+        left: 0;
+        right: 0;
         height: 3px;
         background: linear-gradient(90deg, var(--color-accent), #32cd32);
         transform: scaleX(0);
@@ -156,93 +265,262 @@ const personSchema = {
       }
       .exp-card:hover {
         transform: translateY(-4px);
-        box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
         border-color: var(--color-accent);
       }
-      .exp-card:hover::before { transform: scaleX(1); }
+      .exp-card:hover::before {
+        transform: scaleX(1);
+      }
       @media (prefers-color-scheme: dark) {
-        .exp-card:hover { box-shadow: 0 12px 24px rgba(0,0,0,0.3); }
+        .exp-card:hover {
+          box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+        }
       }
 
-      .exp-meta { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 0.75rem; font-size: 0.8125rem; }
-      .exp-tag { background: var(--color-border); color: var(--color-text-muted); padding: 0.25rem 0.625rem; border-radius: 9999px; font-weight: 500; }
+      .exp-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 0.75rem;
+        font-size: 0.8125rem;
+      }
+      .exp-tag {
+        background: var(--color-border);
+        color: var(--color-text-muted);
+        padding: 0.25rem 0.625rem;
+        border-radius: 9999px;
+        font-weight: 500;
+      }
 
       /* Skills Grid */
-      .skills-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-      .skill-pill { background: var(--color-code-bg); border: 1px solid var(--color-border); color: var(--color-text); padding: 0.5rem 1rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 500; transition: all 0.2s; }
-      .skill-pill:hover { border-color: var(--color-accent); color: var(--color-accent); }
+      .skills-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .skill-pill {
+        background: var(--color-code-bg);
+        border: 1px solid var(--color-border);
+        color: var(--color-text);
+        padding: 0.5rem 1rem;
+        border-radius: 9999px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        transition: all 0.2s;
+      }
+      .skill-pill:hover {
+        border-color: var(--color-accent);
+        color: var(--color-accent);
+      }
 
       /* Projects */
-      .project-list { display: grid; gap: 1rem; }
-      .project-item { display: flex; flex-direction: column; gap: 0.25rem; padding: 1rem; background: var(--color-code-bg); border: 1px solid var(--color-border); border-radius: 8px; transition: border-color 0.2s; }
-      .project-item:hover { border-color: var(--color-accent); }
-      .project-name { font-weight: 700; font-size: 1rem; }
-      .project-desc { font-size: 0.875rem; color: var(--color-text-muted); }
+      .project-list {
+        display: grid;
+        gap: 1rem;
+      }
+      .project-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        padding: 1rem;
+        background: var(--color-code-bg);
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+        transition: border-color 0.2s;
+      }
+      .project-item:hover {
+        border-color: var(--color-accent);
+      }
+      .project-name {
+        font-weight: 700;
+        font-size: 1rem;
+      }
+      .project-desc {
+        font-size: 0.875rem;
+        color: var(--color-text-muted);
+      }
 
       /* Contact Form */
-      .form-group { margin-bottom: 1.25rem; }
-      label { display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.875rem; }
-      input, select, textarea {
-        width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--color-border);
-        border-radius: 6px; font-size: 1rem; font-family: inherit;
-        background: var(--color-bg); color: var(--color-text);
-        transition: border-color 0.2s, box-shadow 0.2s;
+      .form-group {
+        margin-bottom: 1.25rem;
       }
-      input:focus, select:focus, textarea:focus {
-        outline: none; border-color: var(--color-accent);
-        box-shadow: 0 0 0 3px rgba(0,0,128,0.1);
+      label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        font-size: 0.875rem;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--color-border);
+        border-radius: 6px;
+        font-size: 1rem;
+        font-family: inherit;
+        background: var(--color-bg);
+        color: var(--color-text);
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--color-accent);
+        box-shadow: 0 0 0 3px rgba(0, 0, 128, 0.1);
       }
       @media (prefers-color-scheme: dark) {
-        input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 3px rgba(96,165,250,0.2); }
+        input:focus,
+        select:focus,
+        textarea:focus {
+          box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+        }
       }
-      textarea { min-height: 120px; resize: vertical; }
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
       .submit-btn {
-        width: 100%; padding: 1rem; background: var(--color-accent); color: white;
-        border: none; border-radius: 6px; font-weight: 700; font-size: 1rem; cursor: pointer;
-        transition: background 0.2s, transform 0.1s;
+        width: 100%;
+        padding: 1rem;
+        background: var(--color-accent);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-weight: 700;
+        font-size: 1rem;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          transform 0.1s;
       }
-      .submit-btn:hover { background: var(--color-accent-hover); }
-      .submit-btn:active { transform: scale(0.98); }
-      .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+      .submit-btn:hover {
+        background: var(--color-accent-hover);
+      }
+      .submit-btn:active {
+        transform: scale(0.98);
+      }
+      .submit-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
 
       /* Form Messages */
-      .form-message { margin-top: 1rem; padding: 1rem; border-radius: 6px; display: none; text-align: center; font-weight: 500; }
-      .form-message.success { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
-      .form-message.error { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+      .form-message {
+        margin-top: 1rem;
+        padding: 1rem;
+        border-radius: 6px;
+        display: none;
+        text-align: center;
+        font-weight: 500;
+      }
+      .form-message.success {
+        display: block;
+        background: #ecfdf5;
+        color: #065f46;
+        border: 1px solid #a7f3d0;
+      }
+      .form-message.error {
+        display: block;
+        background: #fef2f2;
+        color: #991b1b;
+        border: 1px solid #fecaca;
+      }
       @media (prefers-color-scheme: dark) {
-        .form-message.success { background: #064e3b; color: #a7f3d0; border-color: #065f46; }
-        .form-message.error { background: #7f1d1d; color: #fecaca; border-color: #991b1b; }
+        .form-message.success {
+          background: #064e3b;
+          color: #a7f3d0;
+          border-color: #065f46;
+        }
+        .form-message.error {
+          background: #7f1d1d;
+          color: #fecaca;
+          border-color: #991b1b;
+        }
       }
 
       /* Footer */
-      footer { padding: 3rem 0; text-align: center; color: var(--color-text-muted); font-size: 0.875rem; }
-      .divider { height: 1px; background: var(--color-border); margin: 2rem 0; }
+      footer {
+        padding: 3rem 0;
+        text-align: center;
+        color: var(--color-text-muted);
+        font-size: 0.875rem;
+      }
+      .divider {
+        height: 1px;
+        background: var(--color-border);
+        margin: 2rem 0;
+      }
 
       /* Scroll Progress Indicator (Micro-interaction) */
       .scroll-progress {
-        position: fixed; top: 0; left: 0; height: 3px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
         background: linear-gradient(90deg, var(--color-accent), #32cd32);
-        z-index: 1000; transform-origin: left; transform: scaleX(0);
+        z-index: 1000;
+        transform-origin: left;
+        transform: scaleX(0);
         pointer-events: none;
       }
 
       /* Fade-in animation */
-      .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
-      .fade-in.visible { opacity: 1; transform: translateY(0); }
-      .delay-1 { transition-delay: 100ms; }
-      .delay-2 { transition-delay: 200ms; }
-      .delay-3 { transition-delay: 300ms; }
-      .delay-4 { transition-delay: 400ms; }
-      .delay-5 { transition-delay: 500ms; }
-      .delay-6 { transition-delay: 600ms; }
+      .fade-in {
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .delay-1 {
+        transition-delay: 100ms;
+      }
+      .delay-2 {
+        transition-delay: 200ms;
+      }
+      .delay-3 {
+        transition-delay: 300ms;
+      }
+      .delay-4 {
+        transition-delay: 400ms;
+      }
+      .delay-5 {
+        transition-delay: 500ms;
+      }
+      .delay-6 {
+        transition-delay: 600ms;
+      }
 
       /* Print styles */
       @media print {
-        .scroll-progress, .contact-links, .submit-btn, .form-message { display: none !important; }
-        .exp-card::before { transform: scaleX(1) !important; }
-        a { text-decoration: underline; }
-        body { font-size: 12pt; line-height: 1.5; }
-        section { break-inside: avoid; page-break-inside: avoid; }
+        .scroll-progress,
+        .contact-links,
+        .submit-btn,
+        .form-message {
+          display: none !important;
+        }
+        .exp-card::before {
+          transform: scaleX(1) !important;
+        }
+        a {
+          text-decoration: underline;
+        }
+        body {
+          font-size: 12pt;
+          line-height: 1.5;
+        }
+        section {
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
       }
     </style>
   </head>
@@ -257,13 +535,20 @@ const personSchema = {
           <div class="title-block">
             <h1>Alber van Zyl</h1>
             <p class="lead">Commodity Broker · Deal Architect · TSTR.directory Founder</p>
-            <p class="mono muted">Based in South Africa · Open to consulting, advisory & brokerage roles</p>
+            <p class="mono muted">
+              Based in South Africa · Open to consulting, advisory & brokerage roles
+            </p>
           </div>
           <nav class="contact-links" aria-label="Contact links">
-            <a href="mailto:alber@crescentmeridian.com" rel="noopener">alber@crescentmeridian.com</a>
-            <a href="https://www.linkedin.com/in/albervanzyl" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:alber@crescentmeridian.com" rel="noopener">alber@crescentmeridian.com</a
+            >
+            <a href="https://www.linkedin.com/in/albervanzyl" target="_blank" rel="noopener"
+              >LinkedIn</a
+            >
             <a href="https://tstr.directory" target="_blank" rel="noopener">TSTR.directory</a>
-            <a href="https://crescentmeridian.com" target="_blank" rel="noopener">Crescent Meridian</a>
+            <a href="https://crescentmeridian.com" target="_blank" rel="noopener"
+              >Crescent Meridian</a
+            >
           </nav>
         </div>
       </header>
@@ -271,8 +556,23 @@ const personSchema = {
       <!-- SUMMARY -->
       <section class="fade-in delay-1">
         <h2>Summary</h2>
-        <p>Commodity broker with 15+ years structuring and executing deals across coal, gold, sulphur, lithium, and fuels/lubricants distribution in Southern Africa. Founder of <a href="https://tstr.directory" target="_blank" rel="noopener">TSTR.directory</a> — a specialist testing services directory connecting buyers with ISO 17025 accredited laboratories worldwide. Built the platform end-to-end: Astro SSR + Supabase + Cloudflare Pages, zero to 786 verified listings.</p>
-        <p>Core strength: translating complex commodity verification requirements into trusted partner networks. Whether structuring a coal offtake, qualifying a lithium processor, or building a directory that solves buyer-lab discovery — the through-line is <strong>verification-first deal architecture</strong>.</p>
+        <p>
+          Commodity broker with 15+ years structuring and executing deals across coal, gold,
+          sulphur, lithium, and fuels/lubricants distribution in Southern Africa. Founder of <a
+            href="https://tstr.directory"
+            target="_blank"
+            rel="noopener">TSTR.directory</a
+          > — a specialist testing services directory connecting buyers with ISO 17025 accredited laboratories
+          worldwide. Built the platform end-to-end: Astro SSR + Supabase + Cloudflare Pages, zero to 786
+          verified listings.
+        </p>
+        <p>
+          Core strength: translating complex commodity verification requirements into trusted
+          partner networks. Whether structuring a coal offtake, qualifying a lithium processor, or
+          building a directory that solves buyer-lab discovery — the through-line is <strong
+            >verification-first deal architecture</strong
+          >.
+        </p>
       </section>
 
       <!-- EXPERIENCE -->
@@ -288,8 +588,16 @@ const personSchema = {
             <h3>Crescent Meridian</h3>
             <h4>Founder / Principal Broker</h4>
             <p class="small muted">South Africa · Regional & International Markets</p>
-            <p>Structure and broker commodity transactions across thermal coal, metallurgical coal, gold, sulphur, and lithium. Manage end-to-end deal flow: counterparty qualification, specification verification, logistics coordination, payment security (LC/SBLC/escrow), and regulatory compliance.</p>
-            <p class="small"><strong>Key markets:</strong> RSA domestic, SADC regional, India/China export corridors, Middle East offtake.</p>
+            <p>
+              Structure and broker commodity transactions across thermal coal, metallurgical coal,
+              gold, sulphur, and lithium. Manage end-to-end deal flow: counterparty qualification,
+              specification verification, logistics coordination, payment security (LC/SBLC/escrow),
+              and regulatory compliance.
+            </p>
+            <p class="small">
+              <strong>Key markets:</strong> RSA domestic, SADC regional, India/China export corridors,
+              Middle East offtake.
+            </p>
           </article>
 
           <!-- SA Fuels/Lubricants Distribution -->
@@ -301,8 +609,15 @@ const personSchema = {
             <h3>SA Fuels & Lubricants Distribution</h3>
             <h4>Regional Distribution Director</h4>
             <p class="small muted">South Africa · National Network</p>
-            <p>Built and managed a national distribution network for petroleum products and lubricants. Negotiated supply agreements with major refineries (Sasol, Engen, BP, Shell). Established depot infrastructure across 5 provinces. Managed credit risk for 200+ B2B accounts.</p>
-            <p class="small"><strong>Scale:</strong> 50M+ litres/annum · 12 depots · R500M+ annual revenue.</p>
+            <p>
+              Built and managed a national distribution network for petroleum products and
+              lubricants. Negotiated supply agreements with major refineries (Sasol, Engen, BP,
+              Shell). Established depot infrastructure across 5 provinces. Managed credit risk for
+              200+ B2B accounts.
+            </p>
+            <p class="small">
+              <strong>Scale:</strong> 50M+ litres/annum · 12 depots · R500M+ annual revenue.
+            </p>
           </article>
 
           <!-- TSTR.directory -->
@@ -314,8 +629,17 @@ const personSchema = {
             <h3>TSTR.directory</h3>
             <h4>Founder / Solo Operator</h4>
             <p class="small muted">Global (Remote)</p>
-            <p>Designed, built, and operate a specialist testing services directory connecting buyers with verified laboratories. Tech stack: Astro SSR + React + Tailwind + Supabase (PostgreSQL) + Cloudflare Pages (free tier). Implemented AI-powered search, RFQ auto-shortlisting, pay-per-lead pricing, vendor ICP matching, and claim/verification workflows.</p>
-            <p class="small"><strong>Metrics:</strong> 786 verified listings · 16 categories · 100+ ISO standards mapped · &lt;2s load · Lighthouse &gt;90.</p>
+            <p>
+              Designed, built, and operate a specialist testing services directory connecting buyers
+              with verified laboratories. Tech stack: Astro SSR + React + Tailwind + Supabase
+              (PostgreSQL) + Cloudflare Pages (free tier). Implemented AI-powered search, RFQ
+              auto-shortlisting, pay-per-lead pricing, vendor ICP matching, and claim/verification
+              workflows.
+            </p>
+            <p class="small">
+              <strong>Metrics:</strong> 786 verified listings · 16 categories · 100+ ISO standards mapped
+              · &lt;2s load · Lighthouse &gt;90.
+            </p>
           </article>
 
           <!-- Strand Community Card -->
@@ -327,7 +651,12 @@ const personSchema = {
             <h3>Strand Community Card</h3>
             <h4>Co-Founder / Network Lead</h4>
             <p class="small muted">Strand, Western Cape · Local Business Network</p>
-            <p>Launched a community loyalty card linking 80+ local merchants with 3,000+ residents. Designed the merchant onboarding flow, partnership agreements, and member acquisition strategy. Demonstrates network-building at hyperlocal scale — same principles applied to TSTR's lab network.</p>
+            <p>
+              Launched a community loyalty card linking 80+ local merchants with 3,000+ residents.
+              Designed the merchant onboarding flow, partnership agreements, and member acquisition
+              strategy. Demonstrates network-building at hyperlocal scale — same principles applied
+              to TSTR's lab network.
+            </p>
           </article>
         </div>
       </section>
@@ -375,23 +704,38 @@ const personSchema = {
         <div class="project-list">
           <article class="project-item">
             <span class="project-name">TSTR.directory</span>
-            <span class="project-desc">Specialist testing services directory — 786 verified labs, AI search, RFQ auto-matching, pay-per-lead model. Built solo on Cloudflare free tier.</span>
+            <span class="project-desc"
+              >Specialist testing services directory — 786 verified labs, AI search, RFQ
+              auto-matching, pay-per-lead model. Built solo on Cloudflare free tier.</span
+            >
           </article>
           <article class="project-item">
             <span class="project-name">Crescent Meridian</span>
-            <span class="project-desc">Commodity brokerage firm — coal, gold, sulphur, lithium deals across Southern Africa. 15+ years of verified transactions.</span>
+            <span class="project-desc"
+              >Commodity brokerage firm — coal, gold, sulphur, lithium deals across Southern Africa.
+              15+ years of verified transactions.</span
+            >
           </article>
           <article class="project-item">
             <span class="project-name">Commodity Deals Portfolio</span>
-            <span class="project-desc">Structured 50+ transactions across thermal coal export, metallurgical coal offtake, gold doré refining, sulphur supply agreements, lithium spodumene concentrate.</span>
+            <span class="project-desc"
+              >Structured 50+ transactions across thermal coal export, metallurgical coal offtake,
+              gold doré refining, sulphur supply agreements, lithium spodumene concentrate.</span
+            >
           </article>
           <article class="project-item">
             <span class="project-name">Contact Network</span>
-            <span class="project-desc">Curated network of 2,000+ verified industry contacts: mine owners, traders, refiners, logistics providers, labs, legal counsel, banks across SADC and key import markets.</span>
+            <span class="project-desc"
+              >Curated network of 2,000+ verified industry contacts: mine owners, traders, refiners,
+              logistics providers, labs, legal counsel, banks across SADC and key import markets.</span
+            >
           </article>
           <article class="project-item">
             <span class="project-name">Strand Community Card</span>
-            <span class="project-desc">Local loyalty network — 80 merchants, 3,000 members. Merchant acquisition, partnership design, member engagement.</span>
+            <span class="project-desc"
+              >Local loyalty network — 80 merchants, 3,000 members. Merchant acquisition,
+              partnership design, member engagement.</span
+            >
           </article>
         </div>
       </section>
@@ -400,11 +744,18 @@ const personSchema = {
       <section class="fade-in delay-6" id="contact">
         <h2>Let's Work Together</h2>
         <p class="muted">Select your interest — I'll reply within 1 business day.</p>
-        
+
         <form id="cvContactForm" class="fade-in delay-6" style="max-width: 480px;">
           <!-- Honeypot -->
-          <input type="email" name="hp_email" style="position:absolute;left:-9999px" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          
+          <input
+            type="email"
+            name="hp_email"
+            style="position:absolute;left:-9999px"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+          />
+
           <div class="form-group">
             <label for="cvName">Name *</label>
             <input type="text" id="cvName" name="name" required placeholder="Your name" />
@@ -417,7 +768,12 @@ const personSchema = {
 
           <div class="form-group">
             <label for="cvCompany">Company</label>
-            <input type="text" id="cvCompany" name="company" placeholder="Your company / organization" />
+            <input
+              type="text"
+              id="cvCompany"
+              name="company"
+              placeholder="Your company / organization"
+            />
           </div>
 
           <div class="form-group">
@@ -436,11 +792,15 @@ const personSchema = {
 
           <div class="form-group">
             <label for="cvMessage">Message *</label>
-            <textarea id="cvMessage" name="message" required placeholder="Briefly describe what you need..."></textarea>
+            <textarea
+              id="cvMessage"
+              name="message"
+              required
+              placeholder="Briefly describe what you need..."></textarea>
           </div>
 
           <button type="submit" class="submit-btn" id="cvSubmitBtn">Send Message</button>
-          
+
           <div id="cvResponseMessage" class="form-message"></div>
         </form>
       </section>
@@ -448,8 +808,18 @@ const personSchema = {
       <!-- FOOTER -->
       <footer class="fade-in delay-6">
         <div class="divider"></div>
-        <p>Alber van Zyl — <a href="mailto:alber@crescentmeridian.com">alber@crescentmeridian.com</a> — <a href="https://www.linkedin.com/in/albervanzyl" target="_blank" rel="noopener">LinkedIn</a> — <a href="https://tstr.directory" target="_blank" rel="noopener">TSTR.directory</a></p>
-        <p class="small muted" style="margin-top: 0.5rem;">Built with Astro + Tailwind on Cloudflare Pages · <a href="/cv?format=markdown" style="text-decoration: underline;">View as Markdown</a></p>
+        <p>
+          Alber van Zyl — <a href="mailto:alber@crescentmeridian.com">alber@crescentmeridian.com</a> —
+          <a href="https://www.linkedin.com/in/albervanzyl" target="_blank" rel="noopener"
+            >LinkedIn</a
+          > — <a href="https://tstr.directory" target="_blank" rel="noopener">TSTR.directory</a>
+        </p>
+        <p class="small muted" style="margin-top: 0.5rem;">
+          Built with Astro + Tailwind on Cloudflare Pages · <a
+            href="/cv?format=markdown"
+            style="text-decoration: underline;">View as Markdown</a
+          >
+        </p>
       </footer>
     </div>
 
@@ -466,16 +836,19 @@ const personSchema = {
       updateScrollProgress();
 
       // --- IntersectionObserver for Fade-in Animations ---
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+      );
 
-      document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+      document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
 
       // --- Contact Form Handler ---
       const form = document.getElementById('cvContactForm');
@@ -490,7 +863,7 @@ const personSchema = {
         if (hp?.value) {
           // Silent drop — pretend success
           responseMsg.className = 'form-message success';
-          responseMsg.textContent = 'Message sent. We\'ll be in touch soon.';
+          responseMsg.textContent = "Message sent. We'll be in touch soon.";
           responseMsg.style.display = 'block';
           form.reset();
           return;
@@ -506,7 +879,7 @@ const personSchema = {
           const formData = new FormData(form);
           const data = Object.fromEntries(formData);
           data.form_type = 'cv_contact'; // New form type for CV contact
-          
+
           const response = await fetch('/api/form', {
             method: 'POST',
             headers: { 'content-type': 'application/json' },
@@ -517,7 +890,8 @@ const personSchema = {
 
           if (response.ok) {
             responseMsg.className = 'form-message success';
-            responseMsg.textContent = 'Thank you! Your message has been sent. I\'ll reply within 1 business day.';
+            responseMsg.textContent =
+              "Thank you! Your message has been sent. I'll reply within 1 business day.";
             responseMsg.style.display = 'block';
             form.reset();
           } else {

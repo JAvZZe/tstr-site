@@ -58,7 +58,14 @@ export const sendEmail = async (
     }
     const fromEmail = import.meta.env.RESEND_FROM_EMAIL || 'noreply@tstr.directory';
 
-    return await sendViaResend(apiKey, fromEmail, [to], template.subject, template.html, template.text);
+    return await sendViaResend(
+      apiKey,
+      fromEmail,
+      [to],
+      template.subject,
+      template.html,
+      template.text
+    );
   } catch (err: unknown) {
     const errorMsg = err instanceof Error ? err.message : String(err);
     console.error('Email service error:', err);
