@@ -7,7 +7,38 @@ import cloudflare from '@astrojs/cloudflare';
 // https://astro.build/config
 export default defineConfig({
   output: 'server', // Enable SSR (all pages server-rendered)
-  adapter: cloudflare(), // Cloudflare Pages adapter for SSR
+  adapter: cloudflare({
+    routes: {
+      extend: {
+        exclude: [
+          { pattern: '/_astro/*' },
+          { pattern: '/favicon*' },
+          { pattern: '/robots.txt' },
+          { pattern: '/sitemap*' },
+          { pattern: '/llms.txt' },
+          { pattern: '/security.txt' },
+          { pattern: '/.well-known/*' },
+          { pattern: '/ads.txt' },
+          // Prerendered content pages:
+          { pattern: '/blog/*' },
+          { pattern: '/standards/*' },
+          { pattern: '/environmental-testing/*' },
+          { pattern: '/press/*' },
+          { pattern: '/saudi-energy-hub/*' },
+          { pattern: '/browse/*' },
+          { pattern: '/testing/*' },
+          { pattern: '/company/*' },
+          { pattern: '/listing/*' },
+          { pattern: '/hydrogen-testing' },
+          { pattern: '/europe-pseo' },
+          { pattern: '/privacy' },
+          { pattern: '/terms' },
+          { pattern: '/pricing' },
+          { pattern: '/contact' },
+        ],
+      },
+    },
+  }),
   integrations: [react(), tailwind()],
   build: {
     defaultDocumentHead: {

@@ -1,0 +1,31 @@
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.png
+/*.jpg
+/*.jpeg
+/*.svg
+/*.webp
+/*.avif
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.woff
+/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+
+/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/api/*
+  Cache-Control: no-store, must-revalidate
+
+/sitemap*
+/robots.txt
+/llms.txt
+  Cache-Control: public, max-age=3600

@@ -1,0 +1,15 @@
+{
+  "name": "tstr-hub",
+  "compatibility_date": "2026-12-10",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "./dist/_worker.js/index.js",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page"
+  },
+  "observability": {
+    "logs": { "enabled": true },
+    "traces": { "enabled": true }
+  }
+}
