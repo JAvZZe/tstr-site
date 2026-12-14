@@ -51,7 +51,11 @@
       /* ignore */
     }
     close();
-    if (choice === 'all') enableAnalyticsOnConsent();
+    if (choice === 'all') {
+      enableAnalyticsOnConsent();
+      // Notify PostHog and other consent-gated scripts
+      window.dispatchEvent(new CustomEvent('tstr:consent-granted'));
+    }
   }
 
   let stored: string | null = null;
