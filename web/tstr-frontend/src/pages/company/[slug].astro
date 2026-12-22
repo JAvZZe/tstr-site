@@ -59,7 +59,10 @@ const jsonLd = [
     knowsAbout: standards.length ? standards : undefined,
     sameAs: listing.website || undefined,
     ...(listing.website
-      ? { url: `${import.meta.env.PUBLIC_BASE_URL}/company/${listing.slug}`, sameAs: listing.website }
+      ? {
+          url: `${import.meta.env.PUBLIC_BASE_URL}/company/${listing.slug}`,
+          sameAs: listing.website,
+        }
       : {}),
   },
   {
