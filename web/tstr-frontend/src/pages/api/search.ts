@@ -91,7 +91,7 @@ const CATEGORY_CONTEXT = [
 
 const GEMINI_PROMPT = (
   query: string
-) => `You are a search intent parser for TSTR.directory, a global directory for specialist testing laboratories.
+) => `You are a search intent parser for TSTR Hub, a global directory for specialist testing laboratories.
 
 Available category slugs:
 ${CATEGORY_CONTEXT.map((c) => `- ${c.slug}: "${c.name}" (keywords: ${c.keywords.join(', ')})`).join('\n')}
@@ -127,7 +127,7 @@ export const POST: APIRoute = async ({ request }) => {
 
   const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-  // --- AI Intent Extraction (Gemini Flash) ---
+  // --- Intent Extraction (Gemini Flash) ---
   let intent: {
     category_slug?: string | null;
     region?: string | null;
@@ -165,7 +165,7 @@ export const POST: APIRoute = async ({ request }) => {
         if (geminiRes.ok) {
           const geminiData = await geminiRes.json();
           rawText = geminiData.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          if (rawText) searchMode = 'ai';
+          if (rawText) searchMode = 'intent';
         } else {
           const errText = await geminiRes.text();
           console.warn('Gemini 1 HTTP Error:', geminiRes.status, errText);
@@ -193,7 +193,7 @@ export const POST: APIRoute = async ({ request }) => {
         if (geminiAltRes.ok) {
           const geminiData = await geminiAltRes.json();
           rawText = geminiData.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          if (rawText) searchMode = 'ai_alt';
+          if (rawText) searchMode = 'intent_alt';
         } else {
           const errText = await geminiAltRes.text();
           console.warn('Gemini 2 HTTP Error:', geminiAltRes.status, errText);
@@ -207,7 +207,7 @@ export const POST: APIRoute = async ({ request }) => {
           headers: {
             Authorization: `Bearer ${OPENROUTER_API_KEY}`,
             'Content-Type': 'application/json',
-            'HTTP-Referer': 'https://tstr.directory',
+            'HTTP-Referer': 'https://tstrhub.com',
             'X-Title': 'TSTR Hub',
           },
           body: JSON.stringify({
@@ -220,7 +220,7 @@ export const POST: APIRoute = async ({ request }) => {
         if (orRes.ok) {
           const orData = await orRes.json();
           rawText = orData.choices?.[0]?.message?.content || '';
-          if (rawText) searchMode = 'ai_fallback';
+          if (rawText) searchMode = 'intent_fallback';
         } else {
           const errText = await orRes.text();
           console.warn('OpenRouter HTTP Error:', orRes.status, errText);
@@ -234,7 +234,7 @@ export const POST: APIRoute = async ({ request }) => {
           .replace(/```\n?/g, '')
           .trim();
         intent = JSON.parse(cleanText);
-        console.log('AI intent extracted:', intent, 'Mode:', searchMode);
+        console.log('Intent extracted:', intent, 'Mode:', searchMode);
       }
     } catch (e) {
       console.warn('AI intent extraction failed, falling back to fulltext:', e);
@@ -297,7 +297,7 @@ export const POST: APIRoute = async ({ request }) => {
       .order('trust_score', { ascending: false })
       .limit(10);
     results = wideResults;
-    searchMode = searchMode === 'ai' ? 'ai_widened' : 'fulltext';
+    searchMode = searchMode === 'intent' ? 'intent_widened' : 'fulltext';
   }
 
   if (error) {
