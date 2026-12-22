@@ -1,5 +1,6 @@
 ---
 // src/pages/[category]/index.astro
+import { BASE_URL } from '../../lib/config';
 import { supabase } from '../../lib/supabase';
 import NewsletterBanner from '../../components/NewsletterBanner';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -106,14 +107,14 @@ const faqJsonLd = {
       '@type': 'CollectionPage',
       name: `${categoryData.name} Testing Services Directory`,
       description: pageDescription,
-      url: `${import.meta.env.PUBLIC_BASE_URL}/${categoryData.slug}`,
+      url: `${BASE_URL}/${categoryData.slug}`,
       mainEntity: {
         '@type': 'ItemList',
         numberOfItems: totalListings,
         itemListElement: (listings || []).slice(0, 20).map((l, i) => ({
           '@type': 'ListItem',
           position: i + 1,
-          url: `${import.meta.env.PUBLIC_BASE_URL}/listing/${l.slug}`,
+          url: `${BASE_URL}/listing/${l.slug}`,
           name: l.business_name,
         })),
       },

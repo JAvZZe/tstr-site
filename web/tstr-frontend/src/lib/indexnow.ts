@@ -2,6 +2,7 @@
  * IndexNow Integration Utility
  * Used to programmatically notify Bing/Google of new content.
  */
+import { BASE_URL } from './config';
 
 export async function notifyIndexNow(urls: string[]) {
   if (!urls || urls.length === 0) return;
@@ -9,7 +10,7 @@ export async function notifyIndexNow(urls: string[]) {
   try {
     // We ping our own internal service to handle the POST logic and key validation
     // This allows us to trigger indexing from both client-side and server-side contexts easily
-    const response = await fetch(`${import.meta.env.PUBLIC_BASE_URL}/api/seo/ping-indexnow`, {
+    const response = await fetch(`${BASE_URL}/api/seo/ping-indexnow`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -30,7 +31,7 @@ export async function notifyIndexNow(urls: string[]) {
  */
 export function generatePSEOUrlsForListing(listing: any, categories: any[], capabilities: any[]) {
   const urls: string[] = [];
-  const baseUrl = import.meta.env.PUBLIC_BASE_URL;
+  const baseUrl = BASE_URL;
 
   // 1. Company detail page
   urls.push(`${baseUrl}/company/${listing.slug}`);

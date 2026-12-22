@@ -1,4 +1,5 @@
 ---
+import { BASE_URL } from '../../lib/config';
 import { supabase } from '../../lib/supabase';
 import Footer from '../../components/Footer.astro';
 import { getRedirectUrl } from '../../lib/redirect';
@@ -36,7 +37,7 @@ const description =
       name="keywords"
       content="ISO 19880-3, hydrogen valve testing, 700 bar testing, H2 fueling station, valve certification, hydrogen safety"
     />
-    <link rel="canonical" href={`${import.meta.env.PUBLIC_BASE_URL}/standards/iso-19880-3`} />
+    <link rel="canonical" href={`${BASE_URL}/standards/iso-19880-3`} />
 
     <script
       async

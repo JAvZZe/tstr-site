@@ -1,5 +1,6 @@
 ---
 // Terms of Service page
+import { BASE_URL } from '../lib/config';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { CONTACTS } from '../lib/contacts';
 import Footer from '../components/Footer.astro';
@@ -182,7 +183,7 @@ import { formatTitle, formatDescription } from '../lib/seo';
 
           <p>
             This page sets out the rules for using TSTR Hub at <a
-              href={import.meta.env.PUBLIC_BASE_URL}>tstr.directory</a
+              href={BASE_URL}>tstr.directory</a
             >. "We" and "us" mean TSTR Hub. "You" means anyone using the site. By using the site,
             you accept these terms.
           </p>
@@ -350,10 +351,10 @@ import { formatTitle, formatDescription } from '../lib/seo';
             <p>
               <strong>Contact form:</strong>
               <a href="/contact?inquiry=general&subject=Terms%20of%20Service%20Inquiry"
-                >{import.meta.env.PUBLIC_BASE_URL}/contact</a
+                >{BASE_URL}/contact</a
               ><br />
               <strong>Website:</strong>
-              <a href={import.meta.env.PUBLIC_BASE_URL}>{import.meta.env.PUBLIC_BASE_URL}</a>
+              <a href={BASE_URL}>{BASE_URL}</a>
             </p>
           </div>
         </div>

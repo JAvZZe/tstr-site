@@ -2,6 +2,7 @@
 export const prerender = false; // Force SSR for auth page
 
 // Check if user is already logged in
+import { BASE_URL } from '../lib/config';
 import { supabaseBrowser } from '../lib/supabase-browser';
 import Footer from '../components/Footer.astro';
 ---
@@ -19,7 +20,7 @@ import Footer from '../components/Footer.astro';
         '@type': 'WebPage',
         name: 'Sign Up - TSTR Hub',
         description: 'Create an account on TSTR Hub to access testing services directory',
-        url: `${import.meta.env.PUBLIC_BASE_URL}/signup`,
+        url: `${BASE_URL}/signup`,
       })}
     />
     <style>

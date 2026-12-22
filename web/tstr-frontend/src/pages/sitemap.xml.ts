@@ -1,10 +1,11 @@
+import { BASE_URL } from '../lib/config';
 import type { APIRoute } from 'astro';
 import { supabase } from '../lib/supabase';
 
 export const prerender = true;
 
 export const GET: APIRoute = async () => {
-  const baseUrl = import.meta.env.PUBLIC_BASE_URL;
+  const baseUrl = BASE_URL;
   const currentDate = new Date().toISOString().split('T')[0];
 
   // Static pages

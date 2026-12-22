@@ -4,6 +4,7 @@ import Footer from '../components/Footer.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import PostHog from '../components/PostHog.astro';
 import '../styles/global.css';
+import { BASE_URL, OG_IMAGE } from '../lib/config';
 
 interface Props {
   title?: string;
@@ -17,9 +18,6 @@ const {
 
 // Fallback for AdSense ID if environment variable is missing in build pipeline
 const adsenseId = import.meta.env.PUBLIC_ADSENSE_ID || 'ca-pub-7003918988204966';
-
-// Fallback for base URL if environment variable is missing at build time
-const baseUrl = import.meta.env.PUBLIC_BASE_URL || 'https://tstrhub.com';
 ---
 
 <!doctype html>
@@ -32,7 +30,7 @@ const baseUrl = import.meta.env.PUBLIC_BASE_URL || 'https://tstrhub.com';
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={`${baseUrl}/og/default.png`} />
+    <meta property="og:image" content={OG_IMAGE} />
     <meta property="og:type" content="website" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />

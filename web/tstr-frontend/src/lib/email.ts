@@ -1,6 +1,7 @@
 // src/lib/email.ts
 // Lightweight Resend API client using fetch (avoids 321 KB Resend SDK bundle)
 // Resend API: https://resend.com/docs/api-reference/emails/send-email
+import { BASE_URL } from './config';
 
 interface ResendResponse {
   id?: string;
@@ -89,7 +90,7 @@ export const createDraftSaveEmail = (resumeToken: string, expiresAt: string): Em
         </p>
 
         <div style="text-align: center; margin: 30px 0;">
-          <a href="${import.meta.env.PUBLIC_BASE_URL}/claim?resume=${resumeToken}"
+          <a href="${BASE_URL}/claim?resume=${resumeToken}"
              style="background-color: #000080; color: white; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: 600; display: inline-block;">
             Resume Your Claim
           </a>
@@ -115,7 +116,7 @@ export const createDraftSaveEmail = (resumeToken: string, expiresAt: string): Em
       </div>
     </div>
   `,
-  text: `Resume your TSTR.directory claim: ${import.meta.env.PUBLIC_BASE_URL}/claim?resume=${resumeToken}
+  text: `Resume your TSTR.directory claim: ${BASE_URL}/claim?resume=${resumeToken}
 
 Expires: ${new Date(expiresAt).toLocaleDateString()}
 
@@ -360,7 +361,7 @@ export const createClaimStatusEmail = (
         ${
           status === 'approved'
             ? `<div style="text-align: center; margin: 30px 0;">
-                <a href="${import.meta.env.PUBLIC_BASE_URL}/claim" style="background-color: #000080; color: white; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: 600; display: inline-block;">
+                <a href="${BASE_URL}/claim" style="background-color: #000080; color: white; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: 600; display: inline-block;">
                   Manage Your Listing
                 </a>
               </div>`
@@ -374,7 +375,7 @@ export const createClaimStatusEmail = (
   `,
   text: `Your TSTR.directory claim for ${providerName} has been ${status}. ${
     status === 'approved'
-      ? `You can now manage your listing at ${import.meta.env.PUBLIC_BASE_URL}/claim.`
+      ? `You can now manage your listing at ${BASE_URL}/claim.`
       : 'Please contact sales@mail.tstrhub.com if you have questions.'
   }`,
 });

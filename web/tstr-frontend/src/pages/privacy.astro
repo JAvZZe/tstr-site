@@ -1,5 +1,6 @@
 ---
 // Privacy Policy page
+import { BASE_URL } from '../lib/config';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { CONTACTS } from '../lib/contacts';
 import Footer from '../components/Footer.astro';
@@ -182,7 +183,7 @@ import { formatTitle, formatDescription } from '../lib/seo';
 
           <p>
             This page explains what TSTR Hub does with your information when you use <a
-              href={import.meta.env.PUBLIC_BASE_URL}>tstr.directory</a
+              href={BASE_URL}>tstr.directory</a
             >. "We" and "us" mean TSTR Hub.
           </p>
 
@@ -428,10 +429,10 @@ import { formatTitle, formatDescription } from '../lib/seo';
             <p>
               <strong>Contact form:</strong>
               <a href="/contact?inquiry=general&subject=Privacy%20Policy%20Inquiry"
-                >{import.meta.env.PUBLIC_BASE_URL}/contact</a
+                >{BASE_URL}/contact</a
               ><br />
               <strong>Website:</strong>
-              <a href={import.meta.env.PUBLIC_BASE_URL}>{import.meta.env.PUBLIC_BASE_URL}</a>
+              <a href={BASE_URL}>{BASE_URL}</a>
             </p>
             <p style="margin-top: 1rem; font-size: 0.95rem; color: #666;">
               Use the same form to ask about a listing, or to have your company listing taken down.

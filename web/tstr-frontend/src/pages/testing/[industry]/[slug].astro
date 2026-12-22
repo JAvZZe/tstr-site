@@ -1,5 +1,6 @@
 ---
 // src/pages/testing/[industry]/[slug].astro
+import { BASE_URL } from '../../../lib/config';
 import { supabase } from '../../../lib/supabase';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import TrustBadge from '../../../components/TrustBadge';
@@ -153,7 +154,7 @@ const schema = {
       "itemListElement": pageData?.map((l, i) => ({
         "@type": "ListItem",
         "position": i + 1,
-        "url": `${import.meta.env.PUBLIC_BASE_URL}/company/${l.slug}`,
+        "url": `${BASE_URL}/company/${l.slug}`,
         "name": l.business_name
       })) || []
     },

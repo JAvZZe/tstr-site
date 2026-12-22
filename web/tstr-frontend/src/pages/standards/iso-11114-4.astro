@@ -1,4 +1,5 @@
 ---
+import { BASE_URL } from '../../lib/config';
 import { supabase } from '../../lib/supabase';
 import Footer from '../../components/Footer.astro';
 
@@ -25,7 +26,7 @@ const description =
       name="keywords"
       content="ISO 11114-4, hydrogen embrittlement, materials testing, H2 compatibility, metallurgical analysis"
     />
-    <link rel="canonical" href={`${import.meta.env.PUBLIC_BASE_URL}/standards/iso-11114-4`} />
+    <link rel="canonical" href={`${BASE_URL}/standards/iso-11114-4`} />
     <script
       async
       src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7003918988204966"

@@ -1,4 +1,5 @@
 ---
+import { BASE_URL } from '../../lib/config';
 import { supabase } from '../../lib/supabase';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SeoJsonLd from '../../components/SeoJsonLd.astro';
@@ -40,7 +41,7 @@ const { data: listings } = await supabase
       description:
         standard.description || `Technical standard ${standard.code} (${standard.name}).`,
       termCode: standard.code,
-      url: `${import.meta.env.PUBLIC_BASE_URL}/standards/${standard.slug}`,
+      url: `${BASE_URL}/standards/${standard.slug}`,
       inDefinedTermSet: {
         '@type': 'DefinedTermSet',
         name: 'TSTR.directory Testing Standards',

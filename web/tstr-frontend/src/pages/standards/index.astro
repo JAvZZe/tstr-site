@@ -1,4 +1,5 @@
 ---
+import { BASE_URL } from '../../lib/config';
 import { supabase } from '../../lib/supabase';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SeoJsonLd from '../../components/SeoJsonLd.astro';
@@ -34,14 +35,14 @@ const description =
       '@type': 'CollectionPage',
       name: 'Testing Standards Directory',
       description: description,
-      url: `${import.meta.env.PUBLIC_BASE_URL}/standards`,
+      url: `${BASE_URL}/standards`,
       mainEntity: {
         '@type': 'ItemList',
         numberOfItems: standards?.length || 0,
         itemListElement: (standards || []).slice(0, 30).map((s, i) => ({
           '@type': 'ListItem',
           position: i + 1,
-          url: `${import.meta.env.PUBLIC_BASE_URL}/standards/${s.slug}`,
+          url: `${BASE_URL}/standards/${s.slug}`,
           name: `${s.code}: ${s.name}`,
         })),
       },

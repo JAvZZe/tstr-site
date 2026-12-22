@@ -1,5 +1,6 @@
 ---
 // src/pages/company/[slug].astro
+import { BASE_URL } from '../../lib/config';
 import { supabase } from '../../lib/supabase';
 import NewsletterBanner from '../../components/NewsletterBanner';
 import Footer from '../../components/Footer.astro';
@@ -53,14 +54,14 @@ const jsonLd = [
     '@type': 'ProfessionalService',
     name: listing.business_name,
     description: listing.description || pageDescription,
-    url: `${import.meta.env.PUBLIC_BASE_URL}/company/${listing.slug}`,
+    url: `${BASE_URL}/company/${listing.slug}`,
     areaServed: regionName,
     address: regionName ? { '@type': 'PostalAddress', addressRegion: regionName } : undefined,
     knowsAbout: standards.length ? standards : undefined,
     sameAs: listing.website || undefined,
     ...(listing.website
       ? {
-          url: `${import.meta.env.PUBLIC_BASE_URL}/company/${listing.slug}`,
+          url: `${BASE_URL}/company/${listing.slug}`,
           sameAs: listing.website,
         }
       : {}),

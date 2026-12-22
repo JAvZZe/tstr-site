@@ -1,4 +1,5 @@
 ---
+import { BASE_URL } from '../../lib/config';
 import { supabase } from '../../lib/supabase';
 import { getRedirectUrl } from '../../lib/redirect';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -224,12 +225,12 @@ const pageDescription = formatDescription(
       '@graph': [
         {
           '@type': ['LocalBusiness', 'ProfessionalService'],
-          '@id': `${import.meta.env.PUBLIC_BASE_URL}/listing/${listing.slug}#lab`,
+          '@id': `${BASE_URL}/listing/${listing.slug}#lab`,
           name: listing.business_name,
           description:
             listing.description ||
             `${listing.business_name} is a ${listing.category?.name || 'testing'} laboratory listed on TSTR.directory.`,
-          url: `${import.meta.env.PUBLIC_BASE_URL}/listing/${listing.slug}`,
+          url: `${BASE_URL}/listing/${listing.slug}`,
           areaServed: listing.location?.name || listing.region || 'Worldwide',
           knowsAbout: listing.category?.name || 'Specialist Testing Services',
           address: {
@@ -240,7 +241,7 @@ const pageDescription = formatDescription(
           contactPoint: {
             '@type': 'ContactPoint',
             contactType: 'customer support',
-            url: `${import.meta.env.PUBLIC_BASE_URL}/listing/${listing.slug}`,
+            url: `${BASE_URL}/listing/${listing.slug}`,
             email: listing.email || undefined,
             telephone: listing.phone || undefined,
           },
