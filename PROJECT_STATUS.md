@@ -1,7 +1,7 @@
 # TSTR.DIRECTORY - PROJECT STATUS
 
 > **SINGLE SOURCE OF TRUTH** for agents. Prefer this file over chat memory.
-> **Last Updated**: 2026-12-22 10:13 UTC
+> **Last Updated**: 2026-12-22 10:14 UTC
 > **Updated By**: javz74
 > **Live**: https://tstr.directory responds 200. Debug `/api/debug-env` and `/api/debug-full` return 404.
 > **Strategy flag**: IAF CertSearch **DEFERRED** until first client payment (stub client, no key, no $499 plan).
