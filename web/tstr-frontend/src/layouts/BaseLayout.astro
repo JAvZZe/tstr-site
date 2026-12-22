@@ -29,7 +29,7 @@ const adsenseId = import.meta.env.PUBLIC_ADSENSE_ID || 'ca-pub-7003918988204966'
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="https://tstr.directory/og/default.png" />
+    <meta property="og:image" content={`${import.meta.env.PUBLIC_BASE_URL}/og/default.png`} />
     <meta property="og:type" content="website" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />

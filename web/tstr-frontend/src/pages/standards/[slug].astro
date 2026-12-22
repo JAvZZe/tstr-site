@@ -40,7 +40,7 @@ const { data: listings } = await supabase
       description:
         standard.description || `Technical standard ${standard.code} (${standard.name}).`,
       termCode: standard.code,
-      url: `https://tstr.directory/standards/${standard.slug}`,
+      url: `${import.meta.env.PUBLIC_BASE_URL}/standards/${standard.slug}`,
       inDefinedTermSet: {
         '@type': 'DefinedTermSet',
         name: 'TSTR.directory Testing Standards',

@@ -26,28 +26,28 @@
  * ❌ DON'T: Create duplicate content configs elsewhere
  *
  * CURRENT CONFIGURATION:
- * - All emails route to: support@tstr.directory
+ * - All emails route to: support@mail.tstrhub.com
  * - Updated: 2025-11-19 - Added CONTENT section for disclaimers
  */
 
 export const CONTACTS = {
   // Sales inquiries (pricing plans, subscriptions)
-  sales: 'sales@tstr.directory',
+  sales: 'sales@mail.tstrhub.com',
 
   // General support (account issues, technical help)
-  support: 'support@tstr.directory',
+  support: 'support@mail.tstrhub.com',
 
   // Administrative inquiries
-  admin: 'admin@tstr.directory',
+  admin: 'admin@mail.tstrhub.com',
 
   // Partnership opportunities (integrations, co-marketing)
-  partnerships: 'support@tstr.directory',
+  partnerships: 'support@mail.tstrhub.com',
 
   // General enquiries (questions, feedback)
-  enquiries: 'support@tstr.directory',
+  enquiries: 'support@mail.tstrhub.com',
 
   // Legal/compliance matters
-  legal: 'support@tstr.directory',
+  legal: 'support@mail.tstrhub.com',
 } as const;
 
 /**

@@ -67,14 +67,14 @@ const pageDescription = formatDescription(
         '@type': 'CollectionPage',
         name: `${standard} ${categoryName} in ${regionTitle}`,
         description: pageDescription,
-        url: `https://tstr.directory/${category}/${standard}/${region}`,
+        url: `${import.meta.env.PUBLIC_BASE_URL}/${category}/${standard}/${region}`,
         mainEntity: {
           '@type': 'ItemList',
           numberOfItems: pageData.length,
           itemListElement: pageData.slice(0, 20).map((l, i) => ({
             '@type': 'ListItem',
             position: i + 1,
-            url: `https://tstr.directory/listing/${l.slug}`,
+            url: `${import.meta.env.PUBLIC_BASE_URL}/listing/${l.slug}`,
             name: l.business_name,
           })),
         },

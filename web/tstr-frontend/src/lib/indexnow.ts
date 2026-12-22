@@ -9,7 +9,7 @@ export async function notifyIndexNow(urls: string[]) {
   try {
     // We ping our own internal service to handle the POST logic and key validation
     // This allows us to trigger indexing from both client-side and server-side contexts easily
-    const response = await fetch('https://tstr.directory/api/seo/ping-indexnow', {
+    const response = await fetch(`${import.meta.env.PUBLIC_BASE_URL}/api/seo/ping-indexnow`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -30,7 +30,7 @@ export async function notifyIndexNow(urls: string[]) {
  */
 export function generatePSEOUrlsForListing(listing: any, categories: any[], capabilities: any[]) {
   const urls: string[] = [];
-  const baseUrl = 'https://tstr.directory';
+  const baseUrl = import.meta.env.PUBLIC_BASE_URL;
 
   // 1. Company detail page
   urls.push(`${baseUrl}/company/${listing.slug}`);

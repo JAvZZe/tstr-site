@@ -19,7 +19,7 @@ import Footer from '../components/Footer.astro';
         '@type': 'WebPage',
         name: 'Sign In - TSTR Hub',
         description: 'Sign in to your TSTR Hub account to access testing services directory',
-        url: 'https://tstr.directory/login',
+        url: `${import.meta.env.PUBLIC_BASE_URL}/login`,
       })}
     />
     <style>

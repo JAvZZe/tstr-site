@@ -53,13 +53,13 @@ const jsonLd = [
     '@type': 'ProfessionalService',
     name: listing.business_name,
     description: listing.description || pageDescription,
-    url: `https://tstr.directory/company/${listing.slug}`,
+    url: `${import.meta.env.PUBLIC_BASE_URL}/company/${listing.slug}`,
     areaServed: regionName,
     address: regionName ? { '@type': 'PostalAddress', addressRegion: regionName } : undefined,
     knowsAbout: standards.length ? standards : undefined,
     sameAs: listing.website || undefined,
     ...(listing.website
-      ? { url: `https://tstr.directory/company/${listing.slug}`, sameAs: listing.website }
+      ? { url: `${import.meta.env.PUBLIC_BASE_URL}/company/${listing.slug}`, sameAs: listing.website }
       : {}),
   },
   {

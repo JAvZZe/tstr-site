@@ -224,12 +224,12 @@ const pageDescription = formatDescription(
       '@graph': [
         {
           '@type': ['LocalBusiness', 'ProfessionalService'],
-          '@id': `https://tstr.directory/listing/${listing.slug}#lab`,
+          '@id': `${import.meta.env.PUBLIC_BASE_URL}/listing/${listing.slug}#lab`,
           name: listing.business_name,
           description:
             listing.description ||
             `${listing.business_name} is a ${listing.category?.name || 'testing'} laboratory listed on TSTR.directory.`,
-          url: `https://tstr.directory/listing/${listing.slug}`,
+          url: `${import.meta.env.PUBLIC_BASE_URL}/listing/${listing.slug}`,
           areaServed: listing.location?.name || listing.region || 'Worldwide',
           knowsAbout: listing.category?.name || 'Specialist Testing Services',
           address: {
@@ -240,7 +240,7 @@ const pageDescription = formatDescription(
           contactPoint: {
             '@type': 'ContactPoint',
             contactType: 'customer support',
-            url: `https://tstr.directory/listing/${listing.slug}`,
+            url: `${import.meta.env.PUBLIC_BASE_URL}/listing/${listing.slug}`,
             email: listing.email || undefined,
             telephone: listing.phone || undefined,
           },
@@ -658,7 +658,7 @@ const pageDescription = formatDescription(
           partners for specialized engineering requirements.
         </p>
         <a
-          href={`mailto:expert@tstr.directory?subject=Concierge Search: ${encodeURIComponent(listing.business_name)}&body=I am looking for specialized testing services related to...`}
+          href={`mailto:expert@tstrhub.com?subject=Concierge Search: ${encodeURIComponent(listing.business_name)}&body=I am looking for specialized testing services related to...`}
           class="inline-block rounded-xl bg-white px-10 py-4 font-bold text-black shadow-xl shadow-white/10 transition-all hover:scale-105 active:scale-95"
         >
           Request Free Concierge Search →

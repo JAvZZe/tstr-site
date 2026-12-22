@@ -182,7 +182,7 @@ import { formatTitle, formatDescription } from '../lib/seo';
 
           <p>
             This page explains what TSTR Hub does with your information when you use <a
-              href="https://tstr.directory">tstr.directory</a
+              href={import.meta.env.PUBLIC_BASE_URL}>tstr.directory</a
             >. "We" and "us" mean TSTR Hub.
           </p>
 
@@ -428,10 +428,10 @@ import { formatTitle, formatDescription } from '../lib/seo';
             <p>
               <strong>Contact form:</strong>
               <a href="/contact?inquiry=general&subject=Privacy%20Policy%20Inquiry"
-                >https://tstr.directory/contact</a
+                >{import.meta.env.PUBLIC_BASE_URL}/contact</a
               ><br />
               <strong>Website:</strong>
-              <a href="https://tstr.directory">https://tstr.directory</a>
+              <a href={import.meta.env.PUBLIC_BASE_URL}>{import.meta.env.PUBLIC_BASE_URL}</a>
             </p>
             <p style="margin-top: 1rem; font-size: 0.95rem; color: #666;">
               Use the same form to ask about a listing, or to have your company listing taken down.

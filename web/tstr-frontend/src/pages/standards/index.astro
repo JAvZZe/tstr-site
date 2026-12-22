@@ -34,14 +34,14 @@ const description =
       '@type': 'CollectionPage',
       name: 'Testing Standards Directory',
       description: description,
-      url: 'https://tstr.directory/standards',
+      url: `${import.meta.env.PUBLIC_BASE_URL}/standards`,
       mainEntity: {
         '@type': 'ItemList',
         numberOfItems: standards?.length || 0,
         itemListElement: (standards || []).slice(0, 30).map((s, i) => ({
           '@type': 'ListItem',
           position: i + 1,
-          url: `https://tstr.directory/standards/${s.slug}`,
+          url: `${import.meta.env.PUBLIC_BASE_URL}/standards/${s.slug}`,
           name: `${s.code}: ${s.name}`,
         })),
       },

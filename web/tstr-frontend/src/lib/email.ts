@@ -56,7 +56,7 @@ export const sendEmail = async (
     if (!apiKey) {
       throw new Error('RESEND_API_KEY environment variable is not set');
     }
-    const fromEmail = import.meta.env.RESEND_FROM_EMAIL || 'noreply@tstr.directory';
+    const fromEmail = import.meta.env.RESEND_FROM_EMAIL || 'noreply@mail.tstrhub.com';
 
     return await sendViaResend(
       apiKey,
@@ -89,7 +89,7 @@ export const createDraftSaveEmail = (resumeToken: string, expiresAt: string): Em
         </p>
 
         <div style="text-align: center; margin: 30px 0;">
-          <a href="https://tstr.directory/claim?resume=${resumeToken}"
+          <a href="${import.meta.env.PUBLIC_BASE_URL}/claim?resume=${resumeToken}"
              style="background-color: #000080; color: white; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: 600; display: inline-block;">
             Resume Your Claim
           </a>
@@ -115,7 +115,7 @@ export const createDraftSaveEmail = (resumeToken: string, expiresAt: string): Em
       </div>
     </div>
   `,
-  text: `Resume your TSTR.directory claim: https://tstr.directory/claim?resume=${resumeToken}
+  text: `Resume your TSTR.directory claim: ${import.meta.env.PUBLIC_BASE_URL}/claim?resume=${resumeToken}
 
 Expires: ${new Date(expiresAt).toLocaleDateString()}
 
@@ -257,7 +257,7 @@ export const createEFTPaymentEmail = (
         <p style="color: #4B5563; font-size: 14px; margin-top: 20px;">
           <strong>Next Steps:</strong><br>
           1. Make the transfer using the reference above.<br>
-          2. Email proof of payment to sales@tstr.directory.<br>
+          2. Email proof of payment to sales@mail.tstrhub.com.<br>
           3. Your account will be upgraded once funds clear (usually 24-48 hours).
         </p>
       </div>
@@ -279,7 +279,7 @@ Branch Code: 250655
 SWIFT: FIRNZAJJ
 Reference: ${reference}
 
-Please email proof of payment to sales@tstr.directory. Your account will be upgraded once funds clear.`,
+Please email proof of payment to sales@mail.tstrhub.com. Your account will be upgraded once funds clear.`,
 });
 
 export const createCryptoPaymentEmail = (
@@ -317,7 +317,7 @@ export const createCryptoPaymentEmail = (
         <p style="color: #4B5563; font-size: 14px; margin-top: 20px;">
           <strong>Next Steps:</strong><br>
           1. Send the Bitcoin payment to the address above.<br>
-          2. Email proof of payment or transaction hash to <a href="mailto:sales@tstr.directory">sales@tstr.directory</a>.<br>
+          2. Email proof of payment or transaction hash to <a href="mailto:sales@mail.tstrhub.com">sales@mail.tstrhub.com</a>.<br>
           3. Your account will be upgraded within 24 hours of 3 network confirmations.
         </p>
       </div>
@@ -334,7 +334,7 @@ Reference: ${reference}
 Bitcoin Wallet Address:
 ${walletAddress}
 
-Please email proof of payment or transaction hash to sales@tstr.directory. Your account will be upgraded once the transaction has 3 network confirmations.`,
+Please email proof of payment or transaction hash to sales@mail.tstrhub.com. Your account will be upgraded once the transaction has 3 network confirmations.`,
 });
 
 export const createClaimStatusEmail = (
@@ -354,13 +354,13 @@ export const createClaimStatusEmail = (
           ${
             status === 'approved'
               ? `Your claim for <strong>${providerName}</strong> has been approved. Your listing is now marked as claimed and can be edited from your account.`
-              : `Your claim for <strong>${providerName}</strong> has been reviewed and cannot be approved at this time. Please contact sales@tstr.directory if you believe this is an error.`
+              : `Your claim for <strong>${providerName}</strong> has been reviewed and cannot be approved at this time. Please contact sales@mail.tstrhub.com if you believe this is an error.`
           }
         </p>
         ${
           status === 'approved'
             ? `<div style="text-align: center; margin: 30px 0;">
-                <a href="https://tstr.directory/claim" style="background-color: #000080; color: white; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: 600; display: inline-block;">
+                <a href="${import.meta.env.PUBLIC_BASE_URL}/claim" style="background-color: #000080; color: white; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: 600; display: inline-block;">
                   Manage Your Listing
                 </a>
               </div>`
@@ -374,7 +374,7 @@ export const createClaimStatusEmail = (
   `,
   text: `Your TSTR.directory claim for ${providerName} has been ${status}. ${
     status === 'approved'
-      ? 'You can now manage your listing at https://tstr.directory/claim.'
-      : 'Please contact sales@tstr.directory if you have questions.'
+      ? `You can now manage your listing at ${import.meta.env.PUBLIC_BASE_URL}/claim.`
+      : 'Please contact sales@mail.tstrhub.com if you have questions.'
   }`,
 });

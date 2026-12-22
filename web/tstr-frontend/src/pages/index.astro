@@ -81,22 +81,22 @@ const pageDescription = formatDescription(
       '@graph': [
         {
           '@type': 'Organization',
-          '@id': 'https://tstr.directory/#organization',
+          '@id': `${import.meta.env.PUBLIC_BASE_URL}/#organization`,
           name: 'TSTR.directory',
-          url: 'https://tstr.directory',
+          url: import.meta.env.PUBLIC_BASE_URL,
           description:
             'A directory of specialist testing services. Find and compare testing laboratories and certification bodies worldwide.',
-          logo: 'https://tstr.directory/favicon-32x32.png',
+          logo: `${import.meta.env.PUBLIC_BASE_URL}/favicon-32x32.png`,
           sameAs: [],
         },
         {
           '@type': 'WebSite',
-          '@id': 'https://tstr.directory/#website',
-          url: 'https://tstr.directory',
+          '@id': `${import.meta.env.PUBLIC_BASE_URL}/#website`,
+          url: import.meta.env.PUBLIC_BASE_URL,
           name: 'TSTR.directory',
           potentialAction: {
             '@type': 'SearchAction',
-            target: 'https://tstr.directory/?q={search_term_string}',
+            target: `${import.meta.env.PUBLIC_BASE_URL}/?q={search_term_string}`,
             'query-input': 'required name=search_term_string',
           },
         },
